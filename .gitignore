@@ -1,13 +1,14 @@
-
 # Dependencias y compilaciones
 **/node_modules/
 **/dist/
 **/target/
 
-# Credenciales y archivos locales
-.env
-.env.*
+# Variables privadas
 **/.env
 **/.env.*
-.vscode/
+!**/.env.example
+
+# Archivos locales
 *.log
+.DS_Store
+.idea/

@@ -14,6 +14,8 @@ import InventarioPage from "./pages/InventarioPage";
 import ClientesPage from "./pages/ClientesPage";
 import PedidosPage from "./pages/PedidosPage";
 import PagosPage from "./pages/PagosPage";
+import EnviosPage from "./pages/EnviosPage";
+import EntregasPage from "./pages/EntregasPage";
 import "./App.css";
 
 type Formulario = Omit<Producto, "precio"> & {
@@ -56,7 +58,13 @@ function App() {
 
   // Navegación
   const [pantalla, setPantalla] = useState<
-    "productos" | "inventario" | "clientes" | "pedidos" | "pagos"
+    | "productos"
+    | "inventario"
+    | "clientes"
+    | "pedidos"
+    | "pagos"
+    | "envios"
+    | "entregas"
   >("productos");
 
   // Comprobar si existe una sesión activa
@@ -337,6 +345,22 @@ function App() {
           Gestión de pagos
         </button>
 
+        <button
+          type="button"
+          className={pantalla === "envios" ? "menu-activo" : "menu-futuro"}
+          onClick={() => setPantalla("envios")}
+        >
+          Envíos nacionales
+        </button>
+
+        <button
+          type="button"
+          className={pantalla === "entregas" ? "menu-activo" : "menu-futuro"}
+          onClick={() => setPantalla("entregas")}
+        >
+          Entregas locales
+        </button>
+
         <button className="salir" onClick={cerrarSesion} disabled={cargando}>
           Cerrar sesión
         </button>
@@ -352,6 +376,10 @@ function App() {
           <PedidosPage />
         ) : pantalla === "pagos" ? (
           <PagosPage />
+        ) : pantalla === "envios" ? (
+          <EnviosPage />
+        ) : pantalla === "entregas" ? (
+          <EntregasPage />
         ) : (
           <>
             {/* Encabezado */}
