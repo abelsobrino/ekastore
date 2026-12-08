@@ -66,6 +66,8 @@ function opcionesEstado(pedido: Pedido): {
 export default function PedidosPage() {
   const [clientes, setClientes] = useState<Cliente[]>([]);
   const [productos, setProductos] = useState<Producto[]>([]);
+  const [busqueda, setBusqueda] = useState("");
+  const [estadoFiltro, setEstadoFiltro] = useState("");
   const [pedidos, setPedidos] = useState<Pedido[]>([]);
 
   const [formulario, setFormulario] =
@@ -389,7 +391,11 @@ export default function PedidosPage() {
           <p className="sin-datos">Todavía no hay pedidos registrados.</p>
         )}
 
-        {pedidos.map((pedido) => (
+        <div className="admin-form">
+          <label className="campo">Buscar pedido<input value={busqueda} onChange={e=>setBusqueda(e.target.value)} placeholder="Número, cliente, producto..."/></label>
+          <label className="campo">Estado<select value={estadoFiltro} onChange={e=>setEstadoFiltro(e.target.value)}><option value="">Todos</option>{["PENDIENTE","PENDIENTE_DE_STOCK","ACUMULADO","EN_PROCESO","ENVIADO","ENTREGADO"].map(e=><option key={e}>{e}</option>)}</select></label>
+        </div>
+        {pedidos.filter(p=>(!estadoFiltro||p.estado===estadoFiltro)&&[p.nroPedido,p.nombreCliente,p.dniCliente,...p.detalles.map(d=>d.nombreProducto)].join(" ").toLowerCase().includes(busqueda.trim().toLowerCase())).map((pedido) => (
           <div className="pedido-tarjeta" key={pedido.nroPedido}>
             <div className="pedido-cabecera">
               <div>

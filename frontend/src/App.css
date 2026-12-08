@@ -474,3 +474,35 @@ td small {
     max-width: none;
   }
 }
+
+/* Administración v1.0.2 */
+.admin-form {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:16px 0;align-items:end}
+.admin-form .campo,.panel > .campo {display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.admin-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.admin-check {display:flex;align-items:center;gap:8px}
+.admin-check input {width:auto}
+.admin-resumen {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:16px}
+.admin-resumen strong {font-size:24px;color:var(--primario)}
+.tabla-scroll {overflow-x:auto;margin-top:16px}
+.sidebar {overflow-y:auto}
+:root {--muted:#61576a}
+
+/* Desplazamiento independiente del menú y contenido */
+.aplicacion {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.sidebar, .contenido {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.contenido { height: 100%; }
+.monto-egreso { color: #b91c1c; font-weight: 600; white-space: nowrap; }
+.monto-ingreso { color: #171717; white-space: nowrap; }
+@media (max-width: 900px) {
+  .sidebar { max-height: 34dvh; flex: 0 0 auto; }
+  .contenido { height: auto; flex: 1 1 0; }
+}

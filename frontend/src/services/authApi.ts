@@ -105,7 +105,7 @@ export async function peticionApi<T>(
     }
 
     if (respuesta.status === 409) {
-      throw new Error('El registro ya existe.')
+      throw new Error('La operación no es compatible con el estado actual del registro.')
     }
 
     if (respuesta.status === 400) {

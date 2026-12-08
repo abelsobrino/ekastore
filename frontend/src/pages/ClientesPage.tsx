@@ -105,7 +105,7 @@ export default function ClientesPage() {
   const filtrados = clientes.filter((cliente) =>
     `${cliente.dni} ${cliente.nombre} ${cliente.telefono}`
       .toLowerCase()
-      .includes(busqueda.toLowerCase()),
+      .includes(busqueda.trim().toLowerCase()),
   );
 
   return (

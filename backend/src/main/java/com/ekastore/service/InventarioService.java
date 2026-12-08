@@ -94,6 +94,10 @@ public class InventarioService {
                     "Producto no encontrado");
         }
 
+        if (datos.cantidad() == null || datos.cantidad() <= 0 || !("ENTRADA".equals(datos.tipo()) || "SALIDA".equals(datos.tipo()))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Movimiento inválido");
+        }
+
         Inventario inventario = inventarios
                 .buscarParaActualizar(codigo)
                 .orElseGet(() -> inventarios.saveAndFlush(new Inventario(codigo)));

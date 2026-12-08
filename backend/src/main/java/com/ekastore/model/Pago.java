@@ -8,6 +8,11 @@ import java.time.LocalDate;
 @Table(name = "pago", schema = "public")
 public class Pago {
 
+    @Column(name = "registrado_en", insertable = false, updatable = false)
+    private java.time.Instant registradoEn;
+
+    public java.time.Instant getRegistradoEn() { return registradoEn; }
+
     @Id
     @Column(name = "nro_pago", length = 10)
     private String nroPago;

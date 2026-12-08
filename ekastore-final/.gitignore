@@ -1,0 +1,14 @@
+# Dependencias y compilaciones
+**/node_modules/
+**/dist/
+**/target/
+
+# Variables privadas
+**/.env
+**/.env.*
+!**/.env.example
+
+# Archivos locales
+*.log
+.DS_Store
+.idea/

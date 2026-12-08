@@ -16,6 +16,7 @@ import PedidosPage from "./pages/PedidosPage";
 import PagosPage from "./pages/PagosPage";
 import EnviosPage from "./pages/EnviosPage";
 import EntregasPage from "./pages/EntregasPage";
+import AdministracionPage from "./pages/AdministracionPage";
 import "./App.css";
 
 type Formulario = Omit<Producto, "precio"> & {
@@ -65,6 +66,11 @@ function App() {
     | "pagos"
     | "envios"
     | "entregas"
+    | "proveedores"
+    | "reabastecimientos"
+    | "cuentas"
+    | "promociones"
+    | "reportes"
   >("productos");
 
   // Comprobar si existe una sesión activa
@@ -228,9 +234,9 @@ function App() {
 
   // Buscar productos
   const filtrados = productos.filter((producto) =>
-    `${producto.codigo} ${producto.nombre} ${producto.marca}`
+    `${producto.codigo} ${producto.nombre} ${producto.marca} ${producto.categoria || ""} ${producto.descripcion || ""}`
       .toLowerCase()
-      .includes(busqueda.toLowerCase()),
+      .includes(busqueda.trim().toLowerCase()),
   );
 
   // Pantalla de carga inicial
@@ -361,6 +367,11 @@ function App() {
           Entregas locales
         </button>
 
+        <button type="button" className={pantalla === "proveedores" ? "menu-activo" : "menu-futuro"} onClick={() => setPantalla("proveedores")}>Gestión de proveedores</button>
+        <button type="button" className={pantalla === "reabastecimientos" ? "menu-activo" : "menu-futuro"} onClick={() => setPantalla("reabastecimientos")}>Reabastecimiento</button>
+        <button type="button" className={pantalla === "cuentas" ? "menu-activo" : "menu-futuro"} onClick={() => setPantalla("cuentas")}>Ingresos y egresos</button>
+        <button type="button" className={pantalla === "promociones" ? "menu-activo" : "menu-futuro"} onClick={() => setPantalla("promociones")}>Promociones</button>
+        <button type="button" className={pantalla === "reportes" ? "menu-activo" : "menu-futuro"} onClick={() => setPantalla("reportes")}>Reportes administrativos</button>
         <button className="salir" onClick={cerrarSesion} disabled={cargando}>
           Cerrar sesión
         </button>
@@ -380,6 +391,8 @@ function App() {
           <EnviosPage />
         ) : pantalla === "entregas" ? (
           <EntregasPage />
+        ) : pantalla !== "productos" ? (
+          <AdministracionPage key={pantalla} modulo={pantalla} />
         ) : (
           <>
             {/* Encabezado */}
